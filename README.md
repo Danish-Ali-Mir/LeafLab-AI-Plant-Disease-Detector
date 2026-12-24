@@ -1,36 +1,87 @@
-<<<<<<< HEAD
-# LeafLab | Plant disease detector
-Programming for AI · Aimal Khan
+# LeafLab · Plant Disease Detector
 
-A local demonstration for tomato, potato and bell pepper. The included Colab checkpoint works immediately after installation. See REPORT.md for measured results and limitations.
+LeafLab checks a photo of a tomato, potato or bell pepper leaf for visible signs of disease. It runs locally and includes a trained PyTorch model covering [15 crop and condition labels](artifacts/classes.txt), including healthy leaves.
 
-## Run locally
-Extract LeafLab.zip and open a terminal in the folder containing api.py. Use Python 3.11 or 3.12. Create a virtual environment with `python -m venv .venv`. Activate it in each terminal with `.venv\Scripts\activate.bat` in Windows Command Prompt, or `source .venv/bin/activate` on macOS/Linux.
+Upload a photo in Streamlit to see a possible match, the model’s confidence and an estimate of leaf discoloration. If confidence is low or the image looks unfamiliar, LeafLab asks for another photo. Optional care advice comes from Qwen2.5 3B running locally through Ollama.
 
-1. Install dependencies with `python -m pip install -r requirements.txt`. For a smaller CPU installation on Windows/Linux, first run `python -m pip install torch --index-url https://download.pytorch.org/whl/cpu`.
-2. Install [Ollama](https://ollama.com/download), launch it and run `ollama pull qwen2.5:3b`. If no Ollama service is running, run `ollama serve` in another terminal. Check with `ollama list`. Use a current release with structured output support. No paid API or Qwen training is needed.
-3. Start the API with `python -m uvicorn api:app --host 127.0.0.1 --port 8000`. Check http://127.0.0.1:8000/health and explore http://127.0.0.1:8000/docs.
-4. In a second activated terminal run `python -m streamlit run app.py --server.address 127.0.0.1`. Visit http://127.0.0.1:8501. Use a JPG, PNG or WebP photo under 8 MB and 24 MP. Try one leaf on a plain background.
-5. Toggle advice off for CNN-only mode. When enabled, the API sends prediction fields to local Ollama. It sends no photo to Qwen. A timeout or invalid response triggers clearly marked general guidance. An unsure response skips advice.
+## Run LeafLab
 
-For a direct upload use `curl -F "file=@leaf.jpg" "http://127.0.0.1:8000/predict?advice=false"`. Run `python -m unittest -v` for smoke tests. Keep the demo local. Only install trusted model files.
+Use Python 3.11 or 3.12. Open the folder containing `app.py` in VS Code and run the following in a terminal.
 
-## Train in Google Colab
-1. Open https://colab.research.google.com and choose File → Upload notebook. Select Train_LeafLab.ipynb. It includes copies of train.py, experiments.py and leaf.py. No project upload or Drive mount is needed.
-2. Choose Runtime → Change runtime type → T4 GPU (or another available GPU) → Save. Connect. Start with a fresh runtime for each run.
-3. The first cell defaults to LIMIT=0 (all available images), EPOCHS=20 and TRIALS=3 per optimizer. For a short smoke test use 50, 2 and 0. To repeat the included run use 0, 20 and 3. Hardware can change results.
-4. Select Runtime → Run all. The notebook downloads [PlantVillage on Kaggle](https://www.kaggle.com/datasets/emmarex/plantdisease). If prompted, download that original dataset ZIP yourself and upload it unchanged. Do not use a different folder layout.
-5. Watch validation accuracy. After the main run, the notebook computes features, baselines and clustering, then starts the short optimizer trials. Leave the session connected. A disconnected runtime can lose files. The model with highest validation accuracy becomes the final checkpoint.
-6. Save LeafLab-results.zip when prompted. If blocked, use Colab's Files panel under /content/leaflab. Back up your existing local artifacts folder, extract the new ZIP into LeafLab and check that LeafLab/artifacts/model.pt exists. Restart FastAPI to clear the cached model. The app needs only model.pt, not best.pt.
-7. Inspect comparison.csv, training.csv, run.json, the per-model JSON and confusion CSV files, optimizer results and PNG plots. Use the new results when presenting a retrained model.
+```shell
+python -m venv .venv
+```
 
-To train outside Colab run `python train.py path/to/archive.zip --epochs 20 --trials 3` in a fresh copy of the folder. This writes artifacts in the current folder. If editing the Python source, update the notebook's corresponding writefile cells too.
+Activate the environment in each terminal you use.
 
-## Finish the independent evaluation
-Collect 15–20 independently verified leaf photos outside PlantVillage. Include all three crops, different lighting and backgrounds. In field.csv add one row per photo such as `photos/leaf1.jpg,Potato___healthy`. Copy labels exactly from artifacts/classes.txt. Run `python field.py` to compare raw accuracy, then inspect field-results.csv for rejected cases. Keep field photos separate from tuning. Also try unfamiliar objects to characterize false acceptance.
+| Terminal | Command |
+| --- | --- |
+| Windows Command Prompt | `.venv\Scripts\activate.bat` |
+| Windows PowerShell | `.\.venv\Scripts\Activate.ps1` |
+| macOS or Linux | `source .venv/bin/activate` |
 
-Record a sample of generated advice in advice-review.csv. Compare each response with a trusted extension service or expert. Rate clarity and correctness separately from 1 (misleading or unclear) to 5 (accurate or clear). Note unsupported claims and review mistakes before demonstrating the app.
-=======
-# LeafLab-AI-Plant-Disease-Detector
-artificial-intelligence machine-learning deep-learning plant-disease-detection cnn pytorch python fastapi streamlit ollama qwen computer-vision agriculture plantvillage neural-networks
->>>>>>> 770636c99cc5b1aed1ac91e8c4793d07e3f0a59e
+### 1. Install dependencies and start FastAPI
+
+```shell
+python -m pip install -r requirements.txt
+python -m uvicorn api:app --host 127.0.0.1 --port 8000
+```
+
+Keep this terminal open. The [health check](http://127.0.0.1:8000/health) should show `"ready": true` and 15 classes. If the model is missing, check that `artifacts/model.pt` exists and restart FastAPI.
+
+### 2. Launch Streamlit
+
+Open a second terminal, activate the same environment and run the following command.
+
+```shell
+python -m streamlit run app.py --server.address 127.0.0.1
+```
+
+Open [LeafLab](http://127.0.0.1:8501). Photograph one leaf in even daylight against a plain background. Upload a JPG, PNG or WebP up to 8 MB and 24 megapixels, then select **Check this leaf**.
+
+### 3. Enable local care advice (optional)
+
+Install and launch [Ollama](https://ollama.com/download). In a separate terminal, download the model once.
+
+```shell
+ollama pull qwen2.5:3b
+```
+
+Turn on **Include local Qwen care advice** in the app. FastAPI sends prediction details to local Ollama. The photo stays with the image classifier. If Qwen is unavailable, the app labels its fallback guidance. Uncertain predictions skip advice.
+
+## Model performance
+
+The CNN trained for 20 epochs on a split of 20,624 [PlantVillage images](https://www.kaggle.com/datasets/emmarex/plantdisease). The best validation checkpoint came from epoch 19.
+
+| Test result | Value |
+| --- | ---: |
+| Accuracy across all 3,094 test images | 93.34% |
+| Macro F1 | 0.925 |
+| Images accepted after uncertainty checks | 2,797 of 3,094 |
+| Accuracy on accepted images | 95.10% |
+
+The model withheld predictions on 297 images. These results describe the PlantVillage test set. Performance on independent field photos remains unverified. Lighting and natural leaf color can affect the discoloration estimate, which measures visible color changes. Consult a local agricultural expert before choosing treatment.
+
+[Model comparison](artifacts/comparison.csv) · [Training curves](artifacts/Accuracy.png) · [Experiment report](REPORT.md)
+
+## API and testing
+
+Use the [interactive API documentation](http://127.0.0.1:8000/docs) or submit a photo directly with care advice disabled.
+
+```shell
+curl -F "file=@leaf.jpg" "http://127.0.0.1:8000/predict?advice=false"
+```
+
+Run `python -m unittest -v` for smoke tests. To evaluate independent photos, add image paths and verified labels to `field.csv` using the exact names in `artifacts/classes.txt`. Run `python field.py` and inspect `field-results.csv`. Use `advice-review.csv` to record expert feedback on generated guidance.
+
+## Retrain in Google Colab
+
+The included model is ready to use. To reproduce the experiment or try different settings, follow these steps.
+
+1. Upload [Train_LeafLab.ipynb](Train_LeafLab.ipynb) to [Google Colab](https://colab.research.google.com/).
+2. Select **Runtime → Change runtime type → T4 GPU** or another available GPU.
+3. Keep `LIMIT=0`, `EPOCHS=20` and `TRIALS=3` for the full run. Select **Runtime → Run all**.
+4. The notebook downloads the dataset automatically. If prompted, upload the original Kaggle ZIP.
+5. Download `LeafLab-results.zip`, back up your existing `artifacts` folder and extract the results into the project root. Restart FastAPI to load the new model.
+
+For local training, run `python train.py path/to/archive.zip --epochs 20 --trials 3`. Training writes to `artifacts/`. The notebook embeds its own copies of the training scripts, so update those cells if you change the local code.
