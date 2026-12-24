@@ -1,0 +1,15 @@
+Bell pepper___Bacterial spot
+Bell pepper___healthy
+Potato___Early blight
+Potato___Late blight
+Potato___healthy
+Tomato___Bacterial spot
+Tomato___Early blight
+Tomato___Late blight
+Tomato___Leaf Mold
+Tomato___Septoria leaf spot
+Tomato___Spider mites Two spotted spider mite
+Tomato___Target Spot
+Tomato___Tomato YellowLeaf  Curl Virus
+Tomato___Tomato mosaic virus
+Tomato___healthy

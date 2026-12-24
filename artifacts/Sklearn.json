@@ -1,0 +1,105 @@
+{
+  "Bell pepper___Bacterial spot": {
+    "precision": 0.5314685314685315,
+    "recall": 0.5066666666666667,
+    "f1-score": 0.5187713310580204,
+    "support": 150.0
+  },
+  "Bell pepper___healthy": {
+    "precision": 0.6135593220338983,
+    "recall": 0.8190045248868778,
+    "f1-score": 0.7015503875968992,
+    "support": 221.0
+  },
+  "Potato___Early blight": {
+    "precision": 0.7125748502994012,
+    "recall": 0.7933333333333333,
+    "f1-score": 0.750788643533123,
+    "support": 150.0
+  },
+  "Potato___Late blight": {
+    "precision": 0.5,
+    "recall": 0.17333333333333334,
+    "f1-score": 0.25742574257425743,
+    "support": 150.0
+  },
+  "Potato___healthy": {
+    "precision": 0.3333333333333333,
+    "recall": 0.08695652173913043,
+    "f1-score": 0.13793103448275862,
+    "support": 23.0
+  },
+  "Tomato___Bacterial spot": {
+    "precision": 0.6530054644808743,
+    "recall": 0.7492163009404389,
+    "f1-score": 0.6978102189781021,
+    "support": 319.0
+  },
+  "Tomato___Early blight": {
+    "precision": 0.424,
+    "recall": 0.35333333333333333,
+    "f1-score": 0.38545454545454544,
+    "support": 150.0
+  },
+  "Tomato___Late blight": {
+    "precision": 0.5190839694656488,
+    "recall": 0.47719298245614034,
+    "f1-score": 0.49725776965265084,
+    "support": 285.0
+  },
+  "Tomato___Leaf Mold": {
+    "precision": 0.5416666666666666,
+    "recall": 0.18181818181818182,
+    "f1-score": 0.27225130890052357,
+    "support": 143.0
+  },
+  "Tomato___Septoria leaf spot": {
+    "precision": 0.42105263157894735,
+    "recall": 0.4226415094339623,
+    "f1-score": 0.4218455743879473,
+    "support": 265.0
+  },
+  "Tomato___Spider mites Two spotted spider mite": {
+    "precision": 0.4117647058823529,
+    "recall": 0.4444444444444444,
+    "f1-score": 0.42748091603053434,
+    "support": 252.0
+  },
+  "Tomato___Target Spot": {
+    "precision": 0.46473029045643155,
+    "recall": 0.5308056872037915,
+    "f1-score": 0.49557522123893805,
+    "support": 211.0
+  },
+  "Tomato___Tomato YellowLeaf  Curl Virus": {
+    "precision": 0.6696914700544465,
+    "recall": 0.7671517671517671,
+    "f1-score": 0.7151162790697675,
+    "support": 481.0
+  },
+  "Tomato___Tomato mosaic virus": {
+    "precision": 0.5,
+    "recall": 0.21428571428571427,
+    "f1-score": 0.3,
+    "support": 56.0
+  },
+  "Tomato___healthy": {
+    "precision": 0.6086956521739131,
+    "recall": 0.7058823529411765,
+    "f1-score": 0.6536964980544747,
+    "support": 238.0
+  },
+  "accuracy": 0.5633484162895928,
+  "macro avg": {
+    "precision": 0.5269751258596298,
+    "recall": 0.4817377769312195,
+    "f1-score": 0.48219703140083614,
+    "support": 3094.0
+  },
+  "weighted avg": {
+    "precision": 0.5528664184720269,
+    "recall": 0.5633484162895928,
+    "f1-score": 0.5458190971965886,
+    "support": 3094.0
+  }
+}

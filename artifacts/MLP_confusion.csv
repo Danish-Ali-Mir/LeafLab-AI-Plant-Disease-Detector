@@ -1,0 +1,16 @@
+true / predicted,Bell pepper___Bacterial spot,Bell pepper___healthy,Potato___Early blight,Potato___Late blight,Potato___healthy,Tomato___Bacterial spot,Tomato___Early blight,Tomato___Late blight,Tomato___Leaf Mold,Tomato___Septoria leaf spot,Tomato___Spider mites Two spotted spider mite,Tomato___Target Spot,Tomato___Tomato YellowLeaf  Curl Virus,Tomato___Tomato mosaic virus,Tomato___healthy
+Bell pepper___Bacterial spot,110,2,0,1,0,0,0,4,3,21,0,2,6,0,1
+Bell pepper___healthy,4,189,0,1,2,1,1,7,1,1,2,7,2,3,0
+Potato___Early blight,4,0,128,2,0,0,1,0,1,6,5,1,0,0,2
+Potato___Late blight,2,2,2,98,0,1,8,13,0,5,9,3,6,0,1
+Potato___healthy,0,14,0,0,5,0,0,0,0,0,0,4,0,0,0
+Tomato___Bacterial spot,0,0,0,5,0,265,9,15,0,7,2,1,14,0,1
+Tomato___Early blight,3,1,4,7,0,13,68,16,2,8,6,12,8,2,0
+Tomato___Late blight,17,4,4,8,0,15,11,164,3,13,8,1,35,0,2
+Tomato___Leaf Mold,3,5,0,0,0,7,4,4,89,11,6,2,7,4,1
+Tomato___Septoria leaf spot,3,11,15,4,0,7,9,12,4,186,1,5,3,1,4
+Tomato___Spider mites Two spotted spider mite,3,3,3,2,0,2,3,5,2,1,190,19,14,2,3
+Tomato___Target Spot,2,4,1,10,0,4,0,1,1,3,10,162,0,0,13
+Tomato___Tomato YellowLeaf  Curl Virus,9,2,0,1,0,9,5,15,4,1,10,0,425,0,0
+Tomato___Tomato mosaic virus,0,27,0,0,0,0,0,0,1,1,3,2,0,22,0
+Tomato___healthy,0,3,0,0,0,0,0,0,0,1,3,10,0,0,221

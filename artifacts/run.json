@@ -1,0 +1,14 @@
+{
+  "train": 14436,
+  "validation": 3094,
+  "test": 3094,
+  "cutoff": 0.55,
+  "radius": 32.65517807006836,
+  "errors_before": 206,
+  "accepted": 2797,
+  "errors_accepted": 137,
+  "archive": "plant.zip",
+  "epochs": 20,
+  "limit": 0,
+  "trials": 3
+}
