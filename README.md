@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # LeafLab | Plant disease detector
 Programming for AI · Aimal Khan
 
@@ -29,3 +30,7 @@ To train outside Colab run `python train.py path/to/archive.zip --epochs 20 --tr
 Collect 15–20 independently verified leaf photos outside PlantVillage. Include all three crops, different lighting and backgrounds. In field.csv add one row per photo such as `photos/leaf1.jpg,Potato___healthy`. Copy labels exactly from artifacts/classes.txt. Run `python field.py` to compare raw accuracy, then inspect field-results.csv for rejected cases. Keep field photos separate from tuning. Also try unfamiliar objects to characterize false acceptance.
 
 Record a sample of generated advice in advice-review.csv. Compare each response with a trusted extension service or expert. Rate clarity and correctness separately from 1 (misleading or unclear) to 5 (accurate or clear). Note unsupported claims and review mistakes before demonstrating the app.
+=======
+# LeafLab-AI-Plant-Disease-Detector
+artificial-intelligence machine-learning deep-learning plant-disease-detection cnn pytorch python fastapi streamlit ollama qwen computer-vision agriculture plantvillage neural-networks
+>>>>>>> 770636c99cc5b1aed1ac91e8c4793d07e3f0a59e
